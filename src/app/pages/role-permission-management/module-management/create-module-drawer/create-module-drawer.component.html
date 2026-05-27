@@ -1,0 +1,41 @@
+<app-side-drawer [isOpen]="isOpen" title="Add Module" (close)="onClose()">
+  <div class="task-form">
+    <div class="form-section">
+      <div class="form-field">
+        <label>Module Name</label>
+        <input type="text" [(ngModel)]="form.moduleName" placeholder="" name="moduleName" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label>Frontend URL</label>
+        <input type="url" [(ngModel)]="form.frontendUrl" placeholder="" name="moduleFrontendUrl" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label>Backend API Base URL</label>
+        <input type="url" [(ngModel)]="form.backendBaseUrl" placeholder="" name="moduleBackendBaseUrl" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label>Integration Key</label>
+        <input type="password" [(ngModel)]="form.integrationKey" placeholder="" name="moduleIntegrationKey" autocomplete="new-password">
+      </div>
+      <div class="form-field">
+        <label>Description</label>
+        <textarea [(ngModel)]="form.description" placeholder="" rows="3" name="moduleDescription" autocomplete="off"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Status</label>
+        <div class="select-wrapper">
+          <select [(ngModel)]="form.status">
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <p *ngIf="errorMessage" style="color: #ef4444;">{{ errorMessage }}</p>
+    </div>
+  </div>
+  <div class="form-footer">
+    <button class="btn-primary" type="button" [disabled]="isSaving" (click)="create()">
+      {{ isSaving ? 'Saving...' : 'Create' }}
+    </button>
+  </div>
+</app-side-drawer>

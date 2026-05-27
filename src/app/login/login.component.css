@@ -1,0 +1,328 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full screen gray background */
+.login-logo.flex{
+  display: flex;
+  gap: 10px;
+  justify-content:space-between;
+  align-items: center;
+}
+.autonectlogo{
+  max-height: 50px;
+}
+.rollickloginlogo{
+  max-width: 80px;
+}
+.login-page {
+  height: 100vh;
+  width: 100vw;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card wrapper */
+.login-wrapper {
+  display: flex;
+  width: 1200px;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+
+/* Left Panel */
+.login-left {
+/*  width: 360px;*/
+  width: 50%;
+  flex-shrink: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 36px 40px;
+}
+
+.login-logo {
+  margin-bottom: 24px;
+}
+
+.login-logo img {
+  /* width: 100px;
+  height: 100px;
+  object-fit: contain; */
+}
+
+.login-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #0F172A;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.login-subtitle {
+font-size: 16px;
+color: #475569;
+margin-bottom: 24px;
+}
+
+/* Alert */
+.alert-error {
+  background: #fdecea;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+/* Form */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #0F172A;
+  line-height: 21px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #E6EAF2;
+  border-radius: 15px;
+  padding: 0 0 0 36px;
+  gap: 10px;
+  background: #fff;
+  transition: border-color 0.2s;
+  height: 48px;
+}
+
+.input-wrapper:focus-within {
+  border-color: #1a4fa0;
+}
+
+.input-icon {
+  font-size: 14px;
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+.form-input {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #0F172A;
+  flex: 1;
+  background: inherit;
+  font-weight: 400;
+  font-family: "Inter", sans-serif;
+}
+
+.form-input::placeholder {
+  color: #0F172A;
+}
+
+.toggle-password {
+  cursor: pointer;
+  font-size: 14px;
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+/* Forgot */
+.forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+  margin-top: -6px;
+}
+
+.forgot-link {
+  font-size: 14px;
+  color: #1A6BF4;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Button */
+.login-btn {
+width: 100%;
+  padding: 0 12px;
+  background: #054497 !important;
+  color: #fff;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: "Inter", sans-serif;
+  height: 48px;
+  border: 0;
+}
+
+.login-btn:hover:not(:disabled) {
+  background: #163d80;
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.login-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 16px;
+}
+
+.footer-logo img {
+  height: 24px;
+  object-fit: contain;
+}
+
+.footer-text {
+  font-size: 10px;
+  color: #bbb;
+  text-align: center;
+}
+
+/* Right Panel */
+.login-right {
+  flex: 1;
+  overflow: hidden;
+  width: 50%;
+}
+
+.right-image {
+  width: 100%;
+  object-fit: contain;
+}
+.logid{background: url('/assets/images/user-Icon.png') 10px center no-repeat #fff;}
+.pass{background: url('/assets/images/password-icon.png') 10px center no-repeat #fff;}
+.logid .form-input, .pass .form-input{background-image:none; 
+  /* height: 100%; */
+}
+/* Fix autofill yellow background */
+.logid input:-webkit-autofill, .pass input:-webkit-autofill{
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: #475569 !important;
+  transition: background-color 5000s ease-in-out 0s;
+  background: transparent !important;
+  width: 100%;
+  border-radius: 15px;
+  font-size: 16px;
+}
+.pass .toggle-password{background: url('/assets/images/view-icon.png') 10px center no-repeat; width: 40px; height: 40px;}
+
+/* Forgot Password View Styles */
+.back-link {
+  margin-bottom: 24px;
+}
+
+.back-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1A6BF4;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
+.forgot-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+
+.forgot-subtitle {
+  font-size: 16px;
+  color: #475569;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.alert-success {
+  background: #eaffea;
+  color: #1b5e20;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.email-icon-bg {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>') 12px center no-repeat #fff;
+}
+
+.email-icon-bg .form-input {
+  background-image: none;
+  height: 100%;
+}
+
+.email-icon-bg input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: #475569 !important;
+  transition: background-color 5000s ease-in-out 0s;
+  background: transparent !important;
+  width: 100%;
+  border-radius: 15px;
+  font-size: 16px;
+}
+
+.send-btn {
+  background: #4285F4 !important; /* Lighter blue as per image */
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #2b6ced !important;
+}
+
+.note-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.note-box strong {
+  font-weight: 700;
+  color: #334155;
+}

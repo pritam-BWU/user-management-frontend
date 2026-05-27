@@ -1,0 +1,578 @@
+<div class="container-wrapper">
+  @if (!isTaskViewActive) {
+  <div class="header-flex">
+    <div class="pagehead">
+      <h2>Module Management</h2>
+    </div>
+    <div class="kpi-tabs">
+      <button class="kpi-tab" [class.active]="activeTab === 'today'" (click)="activeTab = 'today'">Today</button>
+      <button class="kpi-tab" [class.active]="activeTab === 'wtd'" (click)="activeTab = 'wtd'">WTD</button>
+      <button class="kpi-tab" [class.active]="activeTab === 'mtd'" (click)="activeTab = 'mtd'">MTD</button>
+      <!-- <button class="kpi-tab" [class.active]="activeTab === 'ytd'" (click)="activeTab = 'ytd'">YTD</button> -->
+    </div>
+  </div>
+
+  <div class="grids-wrapper">
+    <div class="dashboard-grid">
+      <div class="dashboard-card card-yellow">
+        <div class="card-header">
+          <div class="icon-wrapper icon-yellow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>{{ pendingTasksCount }}</h2>
+          <p>Total Modules</p>
+        </div>
+      </div>
+      <div class="dashboard-card card-purple">
+        <div class="card-header">
+          <div class="icon-wrapper icon-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>{{ overviewTasksCount }}</h2>
+          <p>Inactive Modules</p>
+        </div>
+      </div>
+      <div class="dashboard-card card-red">
+        <div class="card-header">
+          <div class="icon-wrapper icon-red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>{{ overdueTasksCount }}</h2>
+          <p>Locked Modules</p>
+        </div>
+      </div>
+      <div class="dashboard-card card-green">
+        <div class="card-header">
+          <div class="icon-wrapper icon-green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>{{ closedTasksCount }}</h2>
+          <p>Active Modules</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-list-page">
+    <div class="filter-section-header">
+      <button class="btn-create" (click)="openCreateTaskDrawer()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" width="14" height="14">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Create Module
+      </button>
+    </div>
+    <div class="filter-card">
+      <div class="filters-grid">
+        <div class="search-bar">
+          <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" [(ngModel)]="searchQuery" placeholder="Search Modules by Id or Reference Type..."
+            style="font-family: 'Inter', sans-serif;">
+        </div>
+        <div class="datarangefilter">
+          <div class="date-range-wrapper">
+            <div class="date-filter-group">
+              <div class="date-pill-box">
+                <span class="date-pill-label">Start</span>
+
+                <input type="date" [(ngModel)]="filterFromDate" class="date-input">
+              </div>
+              <div class="date-range-arrow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </div>
+              <div class="date-pill-box">
+                <span class="date-pill-label">End</span>
+
+                <input type="date" [(ngModel)]="filterToDate" class="date-input">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-group-main">
+          <div class="filter-menu-container">
+            <div class="export-dropdown-wrapper">
+            <button class="filter-btn" title="Download Report" (click)="toggleExportMenu($event)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </button>
+            <div class="export-date-popover" *ngIf="isExportMenuOpen" (click)="$event.stopPropagation()">
+              <div class="export-popover-title">Download Module List</div>
+              <label>From</label>
+              <input type="date" [(ngModel)]="filterFromDate">
+              <label>To</label>
+              <input type="date" [(ngModel)]="filterToDate">
+              <div class="export-actions">
+                <button type="button" class="export-clear-btn" (click)="clearDateFilter($event)">Clear</button>
+                <button type="button" class="export-download-btn" (click)="downloadModuleList($event)">Download</button>
+              </div>
+            </div>
+            </div>
+            <button class="filter-btn" title="Upload Report" (click)="openUploadPopup(); $event.stopPropagation()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </button>
+            <div class="filter-dropdown-wrapper">
+              <button class="filter-btn" title="Filter"
+                (click)="$event.stopPropagation(); isFilterMenuOpen = !isFilterMenuOpen">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+              </button>
+              <div class="filter-field-dropdown" *ngIf="isFilterMenuOpen" (click)="$event.stopPropagation()">
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="9" x2="20" y2="9"></line>
+                    <line x1="4" y1="15" x2="20" y2="15"></line>
+                    <line x1="10" y1="3" x2="8" y2="21"></line>
+                    <line x1="16" y1="3" x2="14" y2="21"></line>
+                  </svg>
+                  ID
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  Unit
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  Sub Unit
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                    </path>
+                  </svg>
+                  Equipment
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14"></path>
+                  </svg>
+                  Sub Equipment
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  Create / modified Date
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                  PM Frequency
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+                  </svg>
+                  Schedule / non Schedule
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                  </svg>
+                  Reference Type
+                </div>
+                <div class="filter-field-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  Assign to
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Section Wrapper -->
+    <div class="table-section-wrapper" style="position: relative;">
+
+      <!-- Column Manager Panel -->
+      <div class="column-manager-menu table-level-menu" *ngIf="showColumnManager" (click)="$event.stopPropagation()">
+        <div class="column-manager-header">
+          <h3>Customize your Table View</h3>
+          <button class="close-menu" (click)="showColumnManager = false">×</button>
+        </div>
+        <div class="column-manager-list">
+          <div class="column-item" *ngFor="let col of getRcaColumnLabels(); let i = index">
+            <span class="column-label">{{col}}</span>
+            <label class="switch">
+              <input type="checkbox" [checked]="!isColumnHidden('rca', i)" (change)="toggleColumn('rca', i)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-container">
+          <table class="data-table" id="rcaListTable">
+            <thead>
+              <tr>
+                <th *ngIf="!isColumnHidden('rca', 0)" draggable="true" (dragstart)="onDragStart($event)"
+                  (dragend)="onDragEnd()" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'rcaListTable')"
+                  (click)="sortStaticTable($event, 'rcaListTable')">
+                  <div class="th-content">Module Name <svg class="sort-arrow" [class.active]="sortColumnIndex===0"
+                      width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5"></path>
+                    </svg></div>
+                </th>
+
+                <th *ngIf="!isColumnHidden('rca', 1)" draggable="true" (dragstart)="onDragStart($event)"
+                  (dragend)="onDragEnd()" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'rcaListTable')"
+                  (click)="sortStaticTable($event, 'rcaListTable')">
+                  <div class="th-content">Module Code <svg class="sort-arrow" [class.active]="sortColumnIndex===1"
+                      width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5"></path>
+                    </svg></div>
+                </th>
+                <th *ngIf="!isColumnHidden('rca', 2)" draggable="true" (dragstart)="onDragStart($event)"
+                  (dragend)="onDragEnd()" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'rcaListTable')"
+                  (click)="sortStaticTable($event, 'rcaListTable')">
+                  <div class="th-content">Sub Module <svg class="sort-arrow" [class.active]="sortColumnIndex===2"
+                      width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5"></path>
+                    </svg></div>
+                </th>
+                <th *ngIf="!isColumnHidden('rca', 3)" draggable="true" (dragstart)="onDragStart($event)"
+                  (dragend)="onDragEnd()" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'rcaListTable')"
+                  (click)="sortStaticTable($event, 'rcaListTable')">
+                  <div class="th-content">View <svg class="sort-arrow" [class.active]="sortColumnIndex===3"
+                      width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5"></path>
+                    </svg></div>
+                </th>
+                <th *ngIf="!isColumnHidden('rca', 4)" draggable="true" (dragstart)="onDragStart($event)"
+                  (dragend)="onDragEnd()" (dragover)="onDragOver($event)" (drop)="onDrop($event, 'rcaListTable')"
+                  (click)="sortStaticTable($event, 'rcaListTable')">
+                  <div class="th-content">Status <svg class="sort-arrow" [class.active]="sortColumnIndex===4" width="12"
+                      height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5"></path>
+                    </svg></div>
+                </th>
+                <th class="action-col" (click)="showColumnManager = !showColumnManager; $event.stopPropagation()">
+                  <div class="th-content">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-3h6m2 5h6"></path>
+                    </svg>
+                  </div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (task of filteredTasks; track task.id; let i = $index) {
+              <tr>
+                <td *ngIf="!isColumnHidden('rca', 0)">{{ task.moduleName }}</td>
+                <td *ngIf="!isColumnHidden('rca', 1)">{{ task.moduleCode }}</td>
+                <td *ngIf="!isColumnHidden('rca', 2)" class="sub-module-cell">
+                  <button class="btn-param-count" (click)="openSubModulesPopup(task, $event)">
+                    {{ task.subModules.length }}
+                  </button>
+
+                  <!-- Popover -->
+                  <div class="sub-modules-popover" *ngIf="activeSubModulesTaskId === task.id" (click)="$event.stopPropagation()">
+                    <div class="sub-modules-table-container">
+                      <table class="sub-modules-table">
+                        <thead>
+                          <tr>
+                            <th>Name</th>
+                            <th>Permissions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let sub of currentSubModulesList">
+                            <td class="sub-module-name-cell">{{ sub.name }}</td>
+                            <td class="sub-module-id-cell">
+                              <span class="sub-module-popover-id">{{ sub.permissionCount }}</span>
+                            </td>
+                          </tr>
+                          <tr *ngIf="currentSubModulesList.length === 0">
+                            <td colspan="2" class="sub-module-empty-name">No Sub Modules assigned.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </td>
+                <td *ngIf="!isColumnHidden('rca', 3)">
+                  <button class="view-icon-btn" type="button" title="View Module" (click)="openModuleView(task, $event)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </td>
+                <td *ngIf="!isColumnHidden('rca', 4)"><span style="color: #10b981; font-weight: 500;">{{ task.status }}</span></td>
+                <td class="action-col" style="position: relative;"
+                  [class.active-dropdown]="activeActionMenuId === task.id">
+                  <div class="action-menu-container">
+                    <button (click)="toggleActionMenu($event, task.id)" class="action-btn-circle" title="Actions">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="2"></circle>
+                        <circle cx="12" cy="5" r="2"></circle>
+                        <circle cx="12" cy="19" r="2"></circle>
+                      </svg>
+                    </button>
+                    <div class="action-dropdown-list" *ngIf="activeActionMenuId === task.id">
+                      <button class="action-item" (click)="toggleModuleStatus(task)">
+                        {{ task.status === 'ACTIVE' ? 'Deactivate' : 'Activate' }}
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="10" style="text-align: center; padding: 40px; color: #94A3B8;">No Modules Recorded</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="page-info">Showing <strong>1-{{ filteredTasks.length }}</strong> of <strong>{{
+              filteredTasks.length }}</strong> records</div>
+          <div class="page-controls">
+            <button class="control-btn disabled">&lt; Previous</button>
+            <button class="num-btn active">1</button>
+            <button class="control-btn disabled">Next &gt;</button>
+          </div>
+          <div class="page-size">
+            Items per page:
+            <select>
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  } @else {
+
+  }
+  <app-create-module-drawer [isOpen]="isCreateDrawerOpen" (created)="onModuleCreated($event)" (close)="closeCreateTaskDrawer()"></app-create-module-drawer>
+  <app-side-drawer [isOpen]="isViewDrawerOpen" title="Module Details" (close)="closeModuleView()">
+    <div class="module-detail-panel" *ngIf="selectedModuleDetail">
+      <div class="detail-section">
+        <h3>Module Information</h3>
+        <div class="detail-grid">
+          <div class="detail-field">
+            <label>Module Name</label>
+            <div class="detail-value">{{ selectedModuleDetail.moduleName }}</div>
+          </div>
+          <div class="detail-field">
+            <label>Module Code</label>
+            <div class="detail-value">{{ selectedModuleDetail.moduleCode }}</div>
+          </div>
+          <div class="detail-field">
+            <label>Frontend URL</label>
+            <div class="detail-value">{{ selectedModuleDetail.frontendUrl || '-' }}</div>
+          </div>
+          <div class="detail-field">
+            <label>Backend API Base URL</label>
+            <div class="detail-value">{{ selectedModuleDetail.backendBaseUrl }}</div>
+          </div>
+          <div class="detail-field">
+            <label>Integration Key</label>
+            <div class="detail-value">{{ selectedModuleDetail.integrationKey || '-' }}</div>
+          </div>
+          <div class="detail-field">
+            <label>Status</label>
+            <div class="detail-value">{{ selectedModuleDetail.status }}</div>
+          </div>
+          <div class="detail-field detail-field-wide">
+            <label>Description</label>
+            <div class="detail-value detail-text">{{ selectedModuleDetail.description || '-' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h3>Sub Modules</h3>
+        <div class="submodule-detail-list" *ngIf="selectedModuleDetail.subModules.length > 0">
+          <div class="submodule-detail-item" *ngFor="let sub of selectedModuleDetail.subModules">
+            <span>{{ sub.name }}</span>
+            <small>{{ sub.permissionCount }} permissions</small>
+          </div>
+        </div>
+        <div class="detail-empty" *ngIf="selectedModuleDetail.subModules.length === 0">
+          No sub modules found from the connected backend.
+        </div>
+      </div>
+    </div>
+  </app-side-drawer>
+  <app-sub-task-modal [isOpen]="isSubTaskModalOpen" [taskName]="currentTaskName"
+    (close)="isSubTaskModalOpen = false"></app-sub-task-modal>
+  <app-assignee-modal [isOpen]="isAssigneeModalOpen" [assignees]="currentPeople" [title]="modalTitle"
+    [taskName]="currentTaskName" (close)="isAssigneeModalOpen = false"></app-assignee-modal>
+
+  <!-- Parameter Selection Popup Overlay -->
+  <div class="popup-overlay" *ngIf="isParametersPopupOpen" (click)="closeParametersPopup()">
+    <div class="parameter-popup" (click)="$event.stopPropagation()">
+      <div class="popup-header">
+        <h3>Tagged Parameters</h3>
+        <button class="close-popup" (click)="closeParametersPopup()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="popup-search">
+        <div class="search-input-wrapper">
+          <input type="text" [(ngModel)]="parameterSearchQuery" placeholder="Search by name">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="parameter-list-scroll">
+        <div class="parameter-item" *ngFor="let param of filteredParameters" [class.active]="isParamSelected(param)">
+          <span class="param-name">{{ param }}</span>
+          <div class="checkbox-circle" [class.checked]="isParamSelected(param)">
+            <svg *ngIf="isParamSelected(param)" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-footer">
+        <button class="btn-confirm" (click)="closeParametersPopup()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload File Popup -->
+  <div class="upload-overlay" *ngIf="isUploadPopupOpen" (click)="closeUploadPopup()">
+    <div class="upload-card" (click)="$event.stopPropagation()">
+      <div class="upload-card-header">
+        <h3 class="upload-card-title">File Upload</h3>
+        <button class="upload-close-btn" (click)="closeUploadPopup()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="upload-card-body">
+
+        <!-- Sample File Download Row -->
+        <div class="sample-download-row">
+          <div class="sample-file-info">
+            <div class="sample-file-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A6BF4" stroke-width="1.8">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                <polyline points="13 2 13 9 20 9"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="sample-file-name">Module_Sample_Template.xlsx</p>
+              <span class="sample-file-size">12 KB · Excel Template</span>
+            </div>
+          </div>
+          <a class="sample-download-btn" href="javascript:void(0)" title="Download Sample File">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download
+          </a>
+        </div>
+
+        <!-- Drop Zone (static) -->
+        <div class="upload-drop-zone">
+          <div class="upload-icon-wrap">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1A6BF4" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p class="upload-hint">Click to browse or drag & drop a file</p>
+            <span class="upload-sub-hint">Supports: XLS, XLSX, CSV, PDF</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-card-footer">
+        <button class="upload-cancel-btn" (click)="closeUploadPopup()">Cancel</button>
+        <button class="upload-submit-btn">Upload</button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,120 @@
+<div class="container-wrapper">
+  <div class="header-flex">
+    <div class="pagehead"><h2>Permission Management</h2></div>
+  </div>
+
+  <div class="permission-filters-wrapper">
+    <div class="filter-field-wrapper">
+      <label class="filter-label">Module</label>
+      <div class="select-input-container">
+        <select [(ngModel)]="selectedModuleId" (ngModelChange)="onModuleChange()" class="select-input-field">
+          <option [ngValue]="null">Select Module</option>
+          <option *ngFor="let module of modules" [ngValue]="module.id">{{ module.moduleName }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-field-wrapper">
+      <label class="filter-label">Apply Permission To</label>
+      <div class="select-input-container">
+        <select [(ngModel)]="scopeType" (ngModelChange)="onScopeTypeChange()" class="select-input-field">
+          <option value="ALL">All Users</option>
+          <option value="ROLE">Role</option>
+          <option value="DEPARTMENT_ROLE">Department Role</option>
+          <option value="USER">Single User</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-field-wrapper" *ngIf="scopeType === 'ROLE'">
+      <label class="filter-label">Role</label>
+      <div class="select-input-container">
+        <select [(ngModel)]="scopeKey" (ngModelChange)="onScopeKeyChange()" class="select-input-field">
+          <option value="">Select Role</option>
+          <option *ngFor="let role of roles" [value]="role.roleName">{{ role.roleName }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-field-wrapper" *ngIf="scopeType === 'DEPARTMENT_ROLE'">
+      <label class="filter-label">Department Role</label>
+      <div class="select-input-container">
+        <select [(ngModel)]="scopeKey" (ngModelChange)="onScopeKeyChange()" class="select-input-field">
+          <option value="">Select Department Role</option>
+          <option *ngFor="let role of departmentRoles" [value]="role.id">{{ role.roleName }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-field-wrapper" *ngIf="scopeType === 'USER'">
+      <label class="filter-label">User</label>
+      <div class="select-input-container">
+        <select [(ngModel)]="scopeKey" (ngModelChange)="loadRules()" class="select-input-field">
+          <option value="">Select User</option>
+          <option *ngFor="let user of users" [value]="user.id">{{ user.name }} ({{ user.employeeCode }})</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-field-wrapper scoped-users-wrapper" *ngIf="shouldShowScopedUsers">
+      <label class="filter-label">Included Users</label>
+      <button class="scoped-users-trigger" type="button" (click)="toggleUserList($event)">
+        <span>{{ scopedUsersLabel }}</span>
+        <span class="trigger-caret">v</span>
+      </button>
+      <div class="scoped-users-menu" *ngIf="isUserListOpen" (click)="$event.stopPropagation()">
+        <label class="scoped-user-row scoped-user-row-all">
+          <input
+            type="checkbox"
+            [checked]="selectedScopedUserCount === scopedUsers.length && scopedUsers.length > 0"
+            (change)="toggleAllScopedUsers($any($event.target).checked)">
+          <span>All users</span>
+        </label>
+        <div class="scoped-users-list">
+          <label class="scoped-user-row" *ngFor="let user of scopedUsers">
+            <input
+              type="checkbox"
+              [checked]="isScopedUserSelected(user.id)"
+              (change)="toggleScopedUser(user.id, $any($event.target).checked)">
+            <span>{{ user.name }} ({{ user.employeeCode }})</span>
+          </label>
+          <div class="scoped-users-empty" *ngIf="!scopedUsers.length">No users found for this group.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p *ngIf="message" style="color: #10b981; margin: 14px 0;">{{ message }}</p>
+  <p *ngIf="errorMessage" style="color: #ef4444; margin: 14px 0;">{{ errorMessage }}</p>
+
+  <div class="table-section-wrapper">
+    <div class="table-card permission-table-card">
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="submodule-header">Submodule</th>
+              <th class="checkbox-cell" *ngFor="let action of actionColumns">{{ action }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of permissionRows">
+              <td class="feature-name-cell">{{ row.featureName }}</td>
+              <td class="checkbox-cell" *ngFor="let action of actionColumns">
+                <ng-container *ngIf="row.actions[action] as permission; else disabledPermission">
+                  <input type="checkbox" [(ngModel)]="permission.isAllowed" class="perm-checkbox-base checkbox-green">
+                </ng-container>
+              </td>
+            </tr>
+            <tr *ngIf="!isLoading && !permissionRows.length">
+              <td [attr.colspan]="actionColumns.length + 1" style="text-align: center; padding: 32px;">Select a permission target to manage access.</td>
+            </tr>
+          </tbody>
+        </table>
+        <ng-template #disabledPermission>
+          <input type="checkbox" class="perm-checkbox-base disabled-permission-checkbox" disabled>
+        </ng-template>
+      </div>
+      <div class="permission-form-footer">
+        <button class="save-permission-btn" [disabled]="isSaving || !permissions.length" (click)="savePermissions()">
+          {{ isSaving ? 'Saving...' : 'Save Permission' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,146 @@
+.banner-container {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 16px;
+  padding: 24px 32px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+  margin-bottom: 24px;
+}
+
+.banner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banner-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.banner-subtitle {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  margin-bottom: 8px;
+}
+
+.urgent-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fbbf24; /* Amber yellow */
+  color: #1e293b;
+  padding: 8px 16px;
+  border-radius: 30px;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.add-reminder-btn {
+  background: #fbbf24;
+  color: #1e293b;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(251, 191, 36, 0.25);
+  font-family: "Inter", sans-serif;
+}
+
+.add-reminder-btn:hover {
+  background: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+}
+
+.add-reminder-btn:active {
+  transform: translateY(0);
+}
+
+.banner-items {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.banner-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.banner-item:hover {
+  transform: translateY(-4px);
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+  color: white;
+}
+
+.banner-item:hover .icon-circle {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.item-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ef4444; /* Modern Red */
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #2563eb; /* Match background for clean look */
+}
+
+.item-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  max-width: 80px;
+  line-height: 1.2;
+}

@@ -1,0 +1,82 @@
+<app-side-drawer [isOpen]="isOpen" title="Create Task Group" (close)="onClose()">
+  <div class="task-form">
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <div class="form-field">
+        <label>Task Group Name <span class="required">*</span></label>
+        <input type="text" [(ngModel)]="taskData.name" placeholder="Enter task group name">
+      </div>
+
+      <div class="form-field">
+        <label>Category <span class="required">*</span></label>
+        <div class="select-wrapper">
+          <select [(ngModel)]="taskData.category">
+            <option value="" disabled selected>Select category</option>
+            <option value="production">Production</option>
+            <option value="quality">Quality</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Select Person Section -->
+    <div class="form-section">
+      <div class="section-group">
+        <h3>Select Person</h3>
+        <div class="form-field">
+          <label>Select Department</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="taskData.department">
+              <option value="" disabled selected>Select department</option>
+              <option value="production">Production</option>
+              <option value="hr">HR</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Select Name</label>
+          <div class="input-with-icon">
+            <svg class="icon-input search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" [(ngModel)]="taskData.searchName" placeholder="Search by name or designation...">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Members Section -->
+    <div class="form-section" *ngIf="selectedMembers.length > 0">
+      <div class="section-group">
+        <h3>Selected Members ({{ selectedMembers.length }})</h3>
+        <div class="members-list">
+          <div class="member-card" *ngFor="let member of selectedMembers">
+            <div class="member-info">
+              <div class="member-avatar">
+                <img [src]="member.image" alt="Avatar">
+              </div>
+              <div class="member-details">
+                <span class="member-name">{{ member.name }}</span>
+                <span class="member-role">{{ member.designation }}</span>
+              </div>
+            </div>
+            <button class="btn-remove" (click)="removeMember(member.id)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div footer class="form-footer">
+    <button class="btn-outline" (click)="onClose()">Cancel</button>
+    <button class="btn-primary" (click)="createGroup()">Create Group</button>
+  </div>
+</app-side-drawer>

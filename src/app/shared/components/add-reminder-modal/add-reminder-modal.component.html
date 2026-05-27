@@ -1,0 +1,206 @@
+<app-modal [isOpen]="isOpen" title="Add New Reminder" (close)="closeModal()">
+  <div class="form-body">
+    <!-- Reminder Type Group -->
+    <div class="form-group">
+      <label class="form-label">Reminder Type</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" [class.active]="selectedType === 'yesNo'" (click)="selectedType = 'yesNo'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Yes/No
+        </button>
+        <button class="toggle-btn" [class.active]="selectedType === 'activity'" (click)="selectedType = 'activity'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Activity
+        </button>
+      </div>
+    </div>
+
+    @if (selectedType === 'yesNo') {
+    <!-- Yes/No Reminder Form -->
+    <div class="form-group">
+      <label class="form-label">Reminder Text</label>
+      <textarea class="form-control" rows="3" placeholder="Write your reminder message here..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Due Date</label>
+      <div class="input-with-icon">
+        <input type="date" class="form-control date-input" placeholder="dd / mm / yyyy">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Reminder For</label>
+      <div class="select-wrapper">
+        <select class="form-control">
+          <option value="" disabled selected>Select recipient</option>
+          <option value="user1">Rajesh Kumar</option>
+          <option value="user2">Priya Sharma</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">CC (Optional)</label>
+      <input type="text" class="form-control" placeholder="Search to add CC recipients...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Priority Level</label>
+      <div class="select-wrapper">
+        <select class="form-control">
+          <option value="Low">Low</option>
+          <option value="Mid" selected>Mid</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Upload Image or Document (Optional)</label>
+      <div class="upload-area">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Click to upload file</span>
+        <input type="file" class="hidden-file-input">
+      </div>
+    </div>
+    } @else {
+    <!-- Activity Reminder Form -->
+    <div class="form-group">
+      <label class="form-label">Reminder Name</label>
+      <input type="text" class="form-control" placeholder="Enter reminder name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Reminder Text</label>
+      <textarea class="form-control" rows="3" placeholder="Write your reminder message here..."></textarea>
+    </div>
+    <div class="form-group flex-2 mt-10">
+      <div class="select-wrapper">
+        <select class="form-control">
+          <option value="" selected>Select Category</option>
+          <option value="user1">Category 1</option>
+          <option value="user2">Category 2</option>
+          <option value="user3">Category 3</option>
+        </select>
+      </div>
+    </div>
+    <div class="activity-block">
+      @if (activities.length > 0) {
+      <div class="block-header">
+        <label class="form-label">Activities & Assignments</label>
+      </div>
+
+      <div class="activity-list">
+        @for (activity of activities; track $index) {
+        <div class="activity-row">
+          <div class="form-group flex-2">
+            <textarea class="form-control" rows="2" [(ngModel)]="activity.detail"
+              placeholder="Enter activity details..."></textarea>
+          </div>
+          <div class="form-group flex-2 mt-10">
+            <div class="select-wrapper">
+              <select class="form-control" [(ngModel)]="activity.person">
+                <option value="" selected>Select Person</option>
+                <option value="user1">Rajesh Kumar</option>
+                <option value="user2">Priya Sharma</option>
+                <option value="user3">Amit Singh</option>
+              </select>
+            </div>
+          </div>
+          <button class="remove-row-btn" (click)="removeActivityRow($index)" title="Remove Activity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        }
+      </div>
+      }
+
+      <div class="field-action">
+        <button class="btn-secondary" (click)="addActivityRow()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Activity
+        </button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Due Date</label>
+      <div class="input-with-icon">
+        <input type="date" class="form-control date-input" placeholder="dd / mm / yyyy">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Reminder For</label>
+      <div class="select-wrapper">
+        <select class="form-control">
+          <option value="" disabled selected>Select recipient</option>
+          <option value="user1">Rajesh Kumar</option>
+          <option value="user2">Priya Sharma</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">CC (Optional)</label>
+      <input type="text" class="form-control" placeholder="Search to add CC recipients...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Priority Level</label>
+      <div class="select-wrapper">
+        <select class="form-control">
+          <option value="Low">General</option>
+          <option value="Mid" selected>Critical</option>
+          <option value="High">Urgent</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Upload Image or Document (Optional)</label>
+      <div class="upload-area">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Click to upload file</span>
+        <input type="file" class="hidden-file-input">
+      </div>
+    </div>
+    }
+  </div>
+
+  <ng-container footer>
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="closeModal()">Cancel</button>
+      <button class="btn-submit" (click)="submitReminder()">
+        <!-- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg> -->
+        Submit Reminder
+      </button>
+    </div>
+  </ng-container>
+</app-modal>

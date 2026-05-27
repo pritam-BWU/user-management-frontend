@@ -1,0 +1,142 @@
+<app-side-drawer [isOpen]="isOpen" title="Add User" (close)="onClose()">
+  <div class="task-form">
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <div class="form-field">
+        <label>Name</label>
+        <input type="text" [(ngModel)]="taskData.name" placeholder="Enter user name">
+      </div>
+      <div class="form-field">
+        <label>Employee Code</label>
+        <input type="text" [(ngModel)]="taskData.name" placeholder="Enter user name">
+      </div>
+      <div class="form-field">
+        <label>Department</label>
+        <div class="select-wrapper">
+          <select>
+            <option value="">Select Department</option>
+            <option value="">IT</option>
+            <option value="">HR</option>
+            <option value="">Finance</option>
+            <option value="">Admin</option>
+            <option value="">Sales</option>
+            <option value="">Support</option>
+            <option value="">Operations</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="taskData.email" placeholder="Enter user email">
+      </div>
+      <div class="form-field">
+        <label>Mobile</label>
+        <input type="text" [(ngModel)]="taskData.mobile" placeholder="Enter user mobile number">
+      </div>
+      <div class="form-field">
+        <label>Joining Date</label>
+        <input type="date" [(ngModel)]="taskData.assignDateOnly" placeholder="Select Date">
+      </div>
+      <!-- <div class="form-field">
+        <label>Description</label>
+        <textarea [(ngModel)]="taskData.description" placeholder="Enter user details or specific instructions..."
+          rows="3"></textarea>
+      </div>
+      <div class="form-field">
+        <label>Priority</label>
+        <div class="priority-group">
+          <button type="button" class="priority-btn" [class.active]="taskData.priority === 'low'"
+            (click)="taskData.priority = 'low'">Low</button>
+          <button type="button" class="priority-btn" [class.active]="taskData.priority === 'mid'"
+            (click)="taskData.priority = 'mid'">Mid</button>
+          <button type="button" class="priority-btn" [class.active]="taskData.priority === 'high'"
+            (click)="taskData.priority = 'high'">High</button>
+        </div>
+      </div> -->
+      <div class="form-field">
+        <label>Role</label>
+        <div class="select-wrapper">
+          <select>
+            <option value="">Select Role</option>
+            <option value="">Admin</option>
+            <option value="">User</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Plant</label>
+        <div class="select-wrapper">
+          <select>
+            <option value="">Select Plant</option>
+            <option value="">Plant1</option>
+            <option value="">Plant2</option>
+            <option value="">Plant3</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Status</label>
+        <div class="select-wrapper">
+          <select>
+            <option value="">Select Status</option>
+            <option value="">Active</option>
+            <option value="">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="form-footer">
+    <!-- <button class="btn-outline" (click)="saveAsDraft()">Save as Draft</button> -->
+    <button class="btn-primary" (click)="assignNow()">Create</button>
+  </div>
+
+
+
+  <!-- Parameter Selection Popup Overlay -->
+  <div class="popup-overlay" *ngIf="isParametersPopupOpen" (click)="closeParametersPopup()">
+    <div class="parameter-popup" (click)="$event.stopPropagation()">
+      <div class="popup-header">
+        <h3>Selects Parameters</h3>
+        <button class="close-popup" (click)="closeParametersPopup()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="popup-search">
+        <div class="search-input-wrapper">
+          <input type="text" [(ngModel)]="parameterSearchQuery" placeholder="Search by name">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+
+      <div class="parameter-list-scroll">
+        <div class="parameter-item" *ngFor="let param of filteredParameters" [class.active]="isParamSelected(param)"
+          (click)="toggleParameter(param)">
+          <span class="param-name">{{ param }}</span>
+          <div class="checkbox-circle" [class.checked]="isParamSelected(param)">
+            <svg *ngIf="isParamSelected(param)" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup-footer">
+        <button class="btn-confirm" (click)="confirmParameters()">Add</button>
+      </div>
+    </div>
+  </div>
+</app-side-drawer>

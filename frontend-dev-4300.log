@@ -1,0 +1,51 @@
+
+> task-management@0.0.0 start
+> ng serve --port 4300
+
+[32m✔[0m [33mConsole Ninja[0m extension is connected to [33mAngular[0m, see [36mhttps://tinyurl.com/2vt8jxzw[0m
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                       [2m | [22m [36m58.25 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m                     [2m | [22m  [36m4.82 kB[39m[2m | [22m
+[32mchunk-DBSGMXGR.js[39m  [2m | [22m[2m-[22m                          [2m | [22m  [36m1.84 kB[39m[2m | [22m
+[32mchunk-CZJLB7T5.js[39m  [2m | [22m[2m-[22m                          [2m | [22m  [36m1.08 kB[39m[2m | [22m
+[32mchunk-IVUIZH6C.js[39m  [2m | [22m[2m-[22m                          [2m | [22m[36m170 bytes[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m                  [2m | [22m [36m95 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m              [2m | [22m [1m66.25 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                      [2m | [22m [1mRaw size[22m
+[32mchunk-YUDCCZ5H.js[39m  [2m | [22m[2muser-management-component[22m  [2m | [22m[36m297.05 kB[39m[2m | [22m
+[32mchunk-R5VBCTXQ.js[39m  [2m | [22m[2mrole-management-component[22m  [2m | [22m[36m280.39 kB[39m[2m | [22m
+[32mchunk-6Q2NRYGP.js[39m  [2m | [22m[2mmodule-management-component[22m[2m | [22m[36m246.90 kB[39m[2m | [22m
+[32mchunk-KZLHKCZ2.js[39m  [2m | [22m[2mmain-layout-component[22m      [2m | [22m[36m200.03 kB[39m[2m | [22m
+[32mchunk-ZSOXFM6X.js[39m  [2m | [22m[2mpermission-component[22m       [2m | [22m [36m80.39 kB[39m[2m | [22m
+[32mchunk-ICIIZEKP.js[39m  [2m | [22m[2m-[22m                          [2m | [22m [36m42.15 kB[39m[2m | [22m
+[32mchunk-UTIYQBTW.js[39m  [2m | [22m[2mlogin-component[22m            [2m | [22m [36m33.33 kB[39m[2m | [22m
+[32mchunk-HWHT2BHN.js[39m  [2m | [22m[2m-[22m                          [2m | [22m  [36m2.31 kB[39m[2m | [22m
+
+Application bundle generation complete. [15.066 seconds] - 2026-05-25T17:51:34.665Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4300[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                       [2m | [22m [36m58.25 kB[39m[2m | [22m
+[32mchunk-ANJI4PZY.js[39m  [2m | [22m[2m-[22m                          [2m | [22m  [36m1.84 kB[39m[2m | [22m
+[32mchunk-URQXD2JO.js[39m  [2m | [22m[2m-[22m                          [2m | [22m[36m170 bytes[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                      [2m | [22m [1mRaw size[22m
+[32mchunk-GVZNWAQJ.js[39m  [2m | [22m[2muser-management-component[22m  [2m | [22m[36m297.05 kB[39m[2m | [22m
+[32mchunk-HYEU3AQH.js[39m  [2m | [22m[2mrole-management-component[22m  [2m | [22m[36m280.39 kB[39m[2m | [22m
+[32mchunk-CUAT5CUY.js[39m  [2m | [22m[2mmodule-management-component[22m[2m | [22m[36m246.90 kB[39m[2m | [22m
+[32mchunk-RUR6MYB7.js[39m  [2m | [22m[2mpermission-component[22m       [2m | [22m [36m80.39 kB[39m[2m | [22m
+[32mchunk-XIIEZ6GH.js[39m  [2m | [22m[2mlogin-component[22m            [2m | [22m [36m33.33 kB[39m[2m | [22m
+[32mchunk-QHPDVIAE.js[39m  [2m | [22m[2m-[22m                          [2m | [22m  [36m2.31 kB[39m[2m | [22m
+
+Application bundle generation complete. [8.565 seconds] - 2026-05-25T18:15:04.017Z
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...

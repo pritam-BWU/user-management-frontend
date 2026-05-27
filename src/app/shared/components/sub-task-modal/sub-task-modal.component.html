@@ -1,0 +1,71 @@
+@if (isOpen) {
+<div class="modal-overlay" (click)="onClose()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <div class="header-content">
+                <h3>Sub Tasks <span>{{ taskName }}</span></h3>
+            </div>
+            <button class="close-btn" (click)="onClose()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Sub Task Name</th>
+                            <th>Description</th>
+                            <th>Start date</th>
+                            <th>End Date</th>
+                            <th>Created By</th>
+                            <th>Priority</th>
+                            <!-- <th>View</th> -->
+                            <th>Assign to</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (sub of subTasks; track sub.id) {
+                        <tr>
+                            <td class="fw-bold">{{ sub.name }}</td>
+                            <td class="truncate" [title]="sub.desc">{{ sub.desc }}</td>
+                            <td>{{ sub.startDate }}</td>
+                            <td>{{ sub.endDate }}</td>
+                            <td>{{ sub.createdBy }}</td>
+                            <td><span [class]="sub.priorityClass">{{ sub.priority }}</span></td>
+                            <!-- <td>
+                                <a href="javascript:void(0)" class="view-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </a>
+                            </td> -->
+                            <td>{{ sub.assignedTo }}</td>
+                            <td><span [class]="sub.statusClass">{{ sub.status }}</span></td>
+                            <td>
+                                <div class="action-icons">
+                                    <a href="javascript:void(0)" class="action-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="1"></circle>
+                                            <circle cx="12" cy="5" r="1"></circle>
+                                            <circle cx="12" cy="19" r="1"></circle>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+}

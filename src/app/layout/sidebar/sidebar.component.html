@@ -1,0 +1,66 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="logo-section">
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Rollick">
+    </div>
+
+    <button class="collapse-btn" type="button" *ngIf="!isCollapsed" (click)="toggleSidebar()" aria-label="Close sidebar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <ul class="menu">
+    <li *ngFor="let menu of menuList">
+      <a class="menu-item" [routerLink]="menu.route" routerLinkActive="active-menu">
+        <span class="menu-icon" [ngSwitch]="menu.iconType">
+          <svg *ngSwitchCase="'module'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <svg *ngSwitchCase="'users'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <svg *ngSwitchCase="'role'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M12 15l2 2 4-4"></path>
+          </svg>
+          <svg *ngSwitchCase="'permission'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </span>
+        <span *ngIf="!isCollapsed" class="menu-name">{{ menu.name }}</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="user-profile-section" *ngIf="!isCollapsed">
+    <div class="avatar-circle">{{ initials }}</div>
+    <div class="user-info">
+      <h4>{{ currentUser?.name || 'Admin User' }}</h4>
+      <span>{{ currentUser?.email || currentUser?.username || 'Super Admin' }}</span>
+    </div>
+    <button class="profile-dropdown" type="button" (click)="logout()" title="Logout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+    </button>
+  </div>
+</div>
